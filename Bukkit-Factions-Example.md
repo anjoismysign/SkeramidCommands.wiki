@@ -14,10 +14,10 @@ public class FactionsCommands extends JavaPlugin {
                 .of("factions")
                 .permission("factions")
                 .build();
-        Command points = command.child("points");
+        Command points = command.child("points"); // requires "factions.points" permission to run the command.
         points.onExecute((messenger, args) -> messenger.sendMessage("Factions points"));
         points.child("info").onExecute((messenger, args) -> messenger.sendMessage("Factions points info"));
-        Command test = command.child("test");
+        Command test = command.child("test"); // requires "factions.test" permission to run the command
         test.setParameters(BukkitCommandTarget.ONLINE_PLAYERS(),
                 LogicCommandParameters.INTEGER());
         test.onExecute((messenger, args) -> {
