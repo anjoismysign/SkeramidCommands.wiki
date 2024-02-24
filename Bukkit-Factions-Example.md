@@ -1,0 +1,26 @@
+public class FactionsCommands extends JavaPlugin {
+
+    @Override
+    public void onEnable() {
+        Command command = CommandBuilder
+                .of("factions")
+                .permission("factions")
+                .build();
+        Command points = command.child("points");
+        points.onExecute((messenger, args) -> messenger.sendMessage("Factions points"));
+        points.child("info").onExecute((messenger, args) -> messenger.sendMessage("Factions points info"));
+        Command test = command.child("test");
+        test.setParameters(BukkitCommandTarget.ONLINE_PLAYERS(),
+                LogicCommandParameters.INTEGER());
+        test.onExecute((messenger, args) -> {
+            Player player = BukkitCommandTarget.ONLINE_PLAYERS().parse(args[0]);
+            if (player == null)
+                return;
+            Integer number = LogicCommandParameters.INTEGER().parse(args[1]);
+            if (number == null)
+                return;
+            messenger.sendMessage(player.getName() + "[" + number + "]");
+            //sends "benaranjo[2024]" since I typed "/factions test benaranjo 2024" and benaranjo was online.
+        });
+    }
+}
