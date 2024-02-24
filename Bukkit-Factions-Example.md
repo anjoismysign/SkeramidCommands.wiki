@@ -1,3 +1,4 @@
+```java
 public class FactionsCommands extends JavaPlugin {
 
     @Override
@@ -24,3 +25,4 @@ public class FactionsCommands extends JavaPlugin {
         });
     }
 }
+```
