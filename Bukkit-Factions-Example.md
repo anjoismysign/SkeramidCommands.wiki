@@ -12,7 +12,6 @@ public class FactionsCommands extends JavaPlugin {
     public void onEnable() {
         Command command = CommandBuilder
                 .of("factions")
-                .permission("factions")
                 .build();
         Command points = command.child("points"); // requires "factions.points" permission to run the command.
         points.onExecute((messenger, args) -> messenger.sendMessage("Factions points"));
